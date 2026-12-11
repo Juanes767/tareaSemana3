@@ -1,0 +1,1474 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Guía interactiva de autorregulación académica</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --paper: #F3F4EE;
+      --ink: #18211E;
+      --rail: #1F3A35;
+      --rail-ink: #E4EBE3;
+      --hl: #F0D23C;
+      --hl-ink: #18211E;
+      --line: #C9CFC6;
+      --mute: #556360;
+      --soft: #E8EBE2;
+      box-sizing: border-box;
+      padding-top: env(safe-area-inset-top, 0px);
+      padding-bottom: env(safe-area-inset-bottom, 0px);
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme=light]) {
+        --paper: #111816;
+        --ink: #E6EAE2;
+        --rail: #0A0F0E;
+        --line: #2B3733;
+        --mute: #9AA8A3;
+        --soft: #18211F;
+      }
+    }
+
+    :root[data-theme=dark] {
+      --paper: #111816;
+      --ink: #E6EAE2;
+      --rail: #0A0F0E;
+      --line: #2B3733;
+      --mute: #9AA8A3;
+      --soft: #18211F;
+    }
+
+    *,
+    *::before,
+    *::after {
+      box-sizing: inherit;
+    }
+
+    html {
+      scroll-padding-top: calc(env(safe-area-inset-top, 0px) + 4.5rem);
+      scroll-behavior: smooth;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+
+      * {
+        transition: none !important;
+      }
+    }
+
+    body {
+      margin: 0;
+      background: var(--paper);
+      color: var(--ink);
+      font: 1.125rem/1.65 Newsreader, Georgia, serif;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4,
+    .ui,
+    .dl dt,
+    summary,
+    button,
+    .pn {
+      font-family: "Bricolage Grotesque", system-ui, sans-serif;
+    }
+
+    a {
+      text-underline-offset: .2em;
+    }
+
+    :focus-visible {
+      outline: 3px solid currentColor;
+      outline-offset: 3px;
+    }
+
+    .shell {
+      display: grid;
+      grid-template-columns: 17rem 1fr;
+    }
+
+    .rail {
+      --fill: var(--hl);
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      overflow: auto;
+      background: var(--rail);
+      color: var(--rail-ink);
+      padding: 1.75rem 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .brand {
+      font: 700 1.15rem/1.15 "Bricolage Grotesque", sans-serif;
+    }
+
+    .brand small {
+      display: block;
+      margin-top: .35rem;
+      font-weight: 400;
+      font-size: .82rem;
+      opacity: .75;
+    }
+
+    .pbar {
+      height: 6px;
+      border-radius: 3px;
+      overflow: hidden;
+      background: color-mix(in srgb, currentColor 20%, transparent);
+    }
+
+    .pbar i {
+      display: block;
+      height: 100%;
+      width: 0;
+      background: var(--fill);
+      transition: width .4s;
+    }
+
+    .ptxt {
+      display: block;
+      margin-top: .45rem;
+      font-size: .82rem;
+      opacity: .85;
+    }
+
+    .toc ul {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+    }
+
+    .toc a {
+      display: block;
+      padding: .35rem .6rem;
+      border-left: 3px solid transparent;
+      text-decoration: none;
+      font: 500 .95rem/1.3 "Bricolage Grotesque", sans-serif;
+    }
+
+    .toc a:hover {
+      background: rgba(255, 255, 255, .07);
+    }
+
+    .toc a[aria-current] {
+      border-color: var(--hl);
+      background: rgba(255, 255, 255, .1);
+    }
+
+    .toc a.seen::after {
+      content: " ✓";
+      opacity: .6;
+    }
+
+    .toc>ul>li>a {
+      color: var(--hl);
+    }
+
+    .toc ul ul {
+      display: none;
+      margin: .1rem 0 .5rem .9rem;
+    }
+
+    .toc li.on>ul {
+      display: block;
+    }
+
+    .toc ul ul a {
+      font-weight: 400;
+      font-size: .85rem;
+      opacity: .85;
+      padding: .2rem .6rem;
+    }
+
+    .top,
+    .scrim {
+      display: none;
+    }
+
+    main {
+      min-width: 0;
+    }
+
+    .sec {
+      padding: clamp(3rem, 8vw, 6rem) clamp(1.25rem, 5vw, 4.5rem);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .wrap {
+      max-width: 68rem;
+    }
+
+    .cover {
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    h1 {
+      margin: 0 0 2rem;
+      font-weight: 800;
+      font-size: clamp(2.5rem, 7.5vw, 5.8rem);
+      line-height: 1.12;
+      letter-spacing: -.03em;
+    }
+
+    h1 span {
+      background: var(--hl);
+      color: var(--hl-ink);
+      padding: .02em .14em;
+      -webkit-box-decoration-break: clone;
+      box-decoration-break: clone;
+    }
+
+    .sub {
+      font: italic 1.5rem/1.3 Newsreader, Georgia, serif;
+      margin: 0 0 2.5rem;
+    }
+
+    h2 {
+      margin: 0 0 2rem;
+      font-weight: 800;
+      font-size: clamp(2rem, 4.5vw, 3.2rem);
+      line-height: 1.05;
+      letter-spacing: -.02em;
+      max-width: 46rem;
+    }
+
+    h3 {
+      margin: 0;
+      font-weight: 700;
+      font-size: 1.05rem;
+      line-height: 1.3;
+    }
+
+    h4 {
+      margin: 0 0 .75rem;
+      font-weight: 700;
+      font-size: 1.15rem;
+      line-height: 1.2;
+    }
+
+    p {
+      margin: 0 0 1rem;
+    }
+
+    .lead {
+      max-width: 40rem;
+    }
+
+    .dl {
+      display: grid;
+      grid-template-columns: max-content 1fr;
+      gap: .35rem 1.5rem;
+      margin: 0;
+    }
+
+    .dl dt {
+      padding-top: .3rem;
+      font-weight: 600;
+      font-size: .9rem;
+      color: var(--mute);
+    }
+
+    .dl dd {
+      margin: 0;
+    }
+
+    .ruta {
+      list-style: none;
+      counter-reset: r;
+      margin: 2.5rem 0 0;
+      padding: 0;
+      border-top: 2px solid var(--ink);
+      max-width: 40rem;
+    }
+
+    .ruta li {
+      counter-increment: r;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ruta a {
+      display: grid;
+      grid-template-columns: 3rem 1fr;
+      column-gap: 1rem;
+      padding: 1rem 0;
+      text-decoration: none;
+    }
+
+    .ruta a::before {
+      content: counter(r);
+      grid-row: span 2;
+      font: 800 2rem/1 "Bricolage Grotesque", sans-serif;
+    }
+
+    .ruta b {
+      justify-self: start;
+      font: 700 1.2rem/1.3 "Bricolage Grotesque", sans-serif;
+    }
+
+    .ruta span {
+      color: var(--mute);
+      font-size: 1rem;
+    }
+
+    .ruta a:hover b {
+      background: var(--hl);
+      color: var(--hl-ink);
+    }
+
+    .row {
+      display: grid;
+      grid-template-columns: 11rem minmax(0, 40rem);
+      gap: .75rem 2.5rem;
+      padding: 1.5rem 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .row>h3 {
+      color: var(--mute);
+    }
+
+    .row p:last-child {
+      margin-bottom: 0;
+    }
+
+    .metas {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      margin-top: 1rem;
+      border-top: 2px solid var(--ink);
+    }
+
+    .meta {
+      padding: 1.25rem 1.5rem 1.25rem 0;
+    }
+
+    .meta+.meta {
+      padding-left: 1.5rem;
+      border-left: 1px solid var(--line);
+    }
+
+    .meta p {
+      font-size: 1rem;
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .4rem;
+    }
+
+    .cnt {
+      margin: .5rem 0 0;
+      font-size: .85rem;
+      color: var(--mute);
+    }
+
+    button {
+      font-weight: 600;
+      font-size: .95rem;
+      padding: .55rem 1rem;
+      border: 2px solid var(--ink);
+      background: transparent;
+      color: var(--ink);
+      border-radius: 0;
+      cursor: pointer;
+    }
+
+    .chips button {
+      padding: .35rem .7rem;
+      font-size: .85rem;
+    }
+
+    .chips button[aria-pressed=true] {
+      background: var(--hl);
+      color: var(--hl-ink);
+    }
+
+    .chips button[aria-pressed=true]::before {
+      content: "✓ ";
+    }
+
+    .btn {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .btn.alt {
+      background: transparent;
+      color: var(--ink);
+    }
+
+    .strip {
+      display: flex;
+      gap: 3px;
+      margin: 1.25rem 0 .6rem;
+      font: 600 .8rem "Bricolage Grotesque", sans-serif;
+    }
+
+    .strip b,
+    .strip i {
+      display: block;
+      overflow: hidden;
+      padding: .5rem 0;
+      text-align: center;
+      font-style: normal;
+    }
+
+    .strip b {
+      background: var(--ink);
+      color: var(--paper);
+    }
+
+    .strip i {
+      background: var(--hl);
+      color: var(--hl-ink);
+    }
+
+    .strip i.long {
+      background: var(--line);
+      color: var(--ink);
+    }
+
+    .cap {
+      font-size: .9rem;
+      color: var(--mute);
+      margin: 0;
+    }
+
+    .notes {
+      list-style: none;
+      counter-reset: n;
+      margin: 0;
+      padding: 0;
+    }
+
+    .notes li {
+      counter-increment: n;
+      position: relative;
+      padding: .6rem 0 .6rem 2.4rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .notes li:first-child {
+      padding-top: 0;
+    }
+
+    .notes li::before {
+      content: counter(n);
+      position: absolute;
+      left: 0;
+      top: .7rem;
+      font: 700 .95rem "Bricolage Grotesque", sans-serif;
+      color: var(--mute);
+    }
+
+    .notes li:first-child::before {
+      top: .1rem;
+    }
+
+    mark {
+      background: var(--hl);
+      color: var(--hl-ink);
+      padding: 0 .15em;
+    }
+
+    .tec {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1rem 2rem;
+      margin: 0 0 1rem;
+    }
+
+    .tec dt {
+      font-weight: 700;
+    }
+
+    .tec dd {
+      margin: 0;
+      font-size: 1rem;
+    }
+
+    details {
+      border-top: 1px solid var(--line);
+      padding: 1rem 0;
+      max-width: 52.5rem;
+    }
+
+    details>div {
+      max-width: 40rem;
+      padding-top: .75rem;
+    }
+
+    summary {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      align-items: center;
+      cursor: pointer;
+      list-style: none;
+    }
+
+    summary::-webkit-details-marker {
+      display: none;
+    }
+
+    summary::after {
+      content: "+";
+      font-size: 1.5rem;
+      line-height: 1;
+    }
+
+    details[open]>summary::after {
+      content: "−";
+    }
+
+    summary h3 {
+      font-size: 1.15rem;
+    }
+
+    ul.plain {
+      margin: 0 0 1rem;
+      padding-left: 1.2rem;
+    }
+
+    .quiz {
+      margin-top: 1.25rem;
+      max-width: 44rem;
+      border: 2px solid var(--ink);
+      background: var(--soft);
+      padding: clamp(1.25rem, 4vw, 2.25rem);
+    }
+
+    #qmeta {
+      margin: 0 0 .6rem;
+      font: 600 .9rem "Bricolage Grotesque", sans-serif;
+      color: var(--mute);
+    }
+
+    #q {
+      margin: 0 0 1.25rem;
+      font: 700 clamp(1.3rem, 3vw, 1.75rem)/1.25 "Bricolage Grotesque", sans-serif;
+    }
+
+    #ans {
+      margin: 0 0 1.25rem;
+      padding: .2rem 0 .2rem 1rem;
+      border-left: 6px solid var(--hl);
+    }
+
+    #ans p {
+      margin: 0 0 .5rem;
+    }
+
+    .acts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .75rem;
+    }
+
+    .pn {
+      display: flex;
+      justify-content: space-between;
+      gap: 1rem;
+      max-width: 68rem;
+      margin-top: 3rem;
+    }
+
+    .pn a {
+      max-width: 20rem;
+      padding-top: .6rem;
+      border-top: 2px solid var(--ink);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .pn a[rel=next] {
+      margin-left: auto;
+      text-align: right;
+    }
+
+    .pn small {
+      display: block;
+      font-weight: 400;
+      font-size: .85rem;
+      color: var(--mute);
+    }
+
+    .ref {
+      padding-left: 2rem;
+      text-indent: -2rem;
+      max-width: 42rem;
+      word-break: break-word;
+    }
+
+    .foot {
+      margin: 3rem 0 0;
+      font-size: .9rem;
+      color: var(--mute);
+    }
+
+    .nav-close {
+      display: none;
+    }
+
+    @media (max-width: 64rem) {
+      .metas {
+        grid-template-columns: 1fr;
+      }
+
+      .meta,
+      .meta+.meta {
+        padding: 1.25rem 0;
+        border-left: 0;
+        border-top: 1px solid var(--line);
+      }
+
+      .meta:first-child {
+        border-top: 0;
+      }
+    }
+
+    @media (max-width: 60rem) {
+      .shell {
+        display: block;
+      }
+
+      body::before {
+        content: "";
+        position: fixed;
+        inset: 0 0 auto;
+        height: env(safe-area-inset-top, 0px);
+        background: var(--paper);
+        z-index: 30;
+      }
+
+      .top {
+        --fill: var(--ink);
+        display: flex;
+        align-items: center;
+        gap: .9rem;
+        position: sticky;
+        top: env(safe-area-inset-top, 0px);
+        z-index: 20;
+        padding: .6rem 1rem;
+        background: var(--paper);
+        border-bottom: 1px solid var(--line);
+      }
+
+      .top .pbar {
+        flex: 1;
+      }
+
+      .top .ptxt {
+        margin: 0;
+        white-space: nowrap;
+        color: var(--mute);
+      }
+
+      .rail {
+        position: fixed;
+        z-index: 40;
+        left: 0;
+        top: 0;
+        bottom: 0;
+        height: auto;
+        width: min(20rem, 86vw);
+        padding-top: calc(1.75rem + env(safe-area-inset-top, 0px));
+        transform: translateX(-100%);
+        visibility: hidden;
+        transition: transform .25s, visibility .25s;
+      }
+
+      .nav-open .rail {
+        transform: none;
+        visibility: visible;
+      }
+
+      .nav-open .scrim {
+        display: block;
+        position: fixed;
+        inset: 0;
+        z-index: 35;
+        background: rgba(0, 0, 0, .55);
+      }
+
+      .nav-close {
+        display: block;
+      }
+
+      .cover {
+        min-height: calc(100vh - 3.5rem);
+      }
+    }
+
+    @media (max-width: 46rem) {
+      .row {
+        grid-template-columns: 1fr;
+      }
+
+      .tec {
+        grid-template-columns: 1fr;
+      }
+
+      .dl {
+        grid-template-columns: 1fr;
+        gap: 0;
+      }
+
+      .dl dd {
+        margin-bottom: .6rem;
+      }
+    }
+
+    .theme {
+      padding: .4rem .8rem;
+      font-size: .85rem;
+    }
+
+    .rail .theme {
+      align-self: flex-start;
+      color: var(--rail-ink);
+      border-color: currentColor;
+    }
+
+    .rail .theme:hover {
+      background: rgba(255, 255, 255, .1);
+    }
+
+    @media (max-width: 30rem) {
+      .top .ptxt {
+        display: none;
+      }
+    }
+  </style>
+  <script>
+    try {
+      var t = JSON.parse(localStorage.getItem('guia:theme'));
+      if (t === 'light' || t === 'dark') {
+        document.documentElement.dataset.theme = t;
+      }
+    } catch (e) {}
+  </script>
+</head>
+<body>
+  <header class="top">
+    <button class="menu" aria-expanded="false" aria-controls="rail">Contenido</button>
+    <div class="pbar" aria-hidden="true"><i></i></div>
+    <span class="ptxt ui"></span>
+    <button class="theme" type="button">Modo oscuro</button>
+  </header>
+
+  <div class="scrim"></div>
+
+  <div class="shell">
+    <aside class="rail" id="rail" aria-label="Tabla de contenidos">
+      <div class="brand">
+        Guía de autorregulación académica
+        <small>Juan Esteban Martinez · Universidad del Cauca</small>
+      </div>
+      <button class="nav-close" type="button">Cerrar contenido</button>
+      <button class="theme" type="button">Modo oscuro</button>
+      <div>
+        <div class="pbar" aria-hidden="true"><i></i></div>
+        <span class="ptxt ui"></span>
+      </div>
+      <nav class="toc" aria-label="Secciones de la guía">
+        <ul id="toc"></ul>
+      </nav>
+    </aside>
+
+    <main>
+      <section class="sec cover" id="portada" data-t="Portada">
+        <div class="wrap">
+          <h1><span>Guía interactiva de autorregulación académica</span></h1>
+          <p class="sub">Estrategias para fortalecer el aprendizaje autónomo</p>
+          <dl class="dl">
+            <dt>Estudiante</dt>
+            <dd>Juan Esteban Martinez</dd>
+            <dt>Programa</dt>
+            <dd>Ingeniería en Inteligencia Artificial y Ciencia de Datos</dd>
+            <dt>Asignatura</dt>
+            <dd>Técnicas de Aprendizaje Autónomo</dd>
+            <dt>Universidad</dt>
+            <dd>Universidad del Cauca</dd>
+          </dl>
+          <div class="row" style="margin-top:2.5rem">
+            <h3>Presentación</h3>
+            <div>
+              <p>Aprender de forma autónoma empieza por reconocer en qué soy fuerte y en qué me cuesta, ponerme objetivos y organizar mi tiempo. Para hacerlo me apoyo en estrategias que ayudan a comprender, a ordenar la información y a evaluar lo que aprendí.</p>
+              <p>En esta guía muestro estrategias para mejorar mis hábitos de estudio y aplico técnicas de lectura y escritura a un artículo académico sobre procesamiento de lenguaje natural y aprendizaje automático. Todo está organizado en tres fases.</p>
+            </div>
+          </div>
+          <ol class="ruta">
+            <li>
+              <a href="#fase-1">
+                <b>Planificación</b>
+                <span>Fortalezas, dificultades, metas SMART y organización del tiempo</span>
+              </a>
+            </li>
+            <li>
+              <a href="#fase-2">
+                <b>Ejecución y seguimiento</b>
+                <span>Lectura crítica, apuntes, paráfrasis y resumen de un artículo</span>
+              </a>
+            </li>
+            <li>
+              <a href="#fase-3">
+                <b>Autoevaluación y ajustes</b>
+                <span>Qué aprendí, qué me falta y una autoevaluación para practicar</span>
+              </a>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <section class="sec" id="fase-1" data-t="Fase 1. Planificación">
+        <div class="wrap">
+          <h2>Fase 1. Planificación</h2>
+          <div class="row">
+            <h3 id="fortalezas">Fortalezas</h3>
+            <div>
+              <p>Me gusta aprender y explorar temas nuevos. Entiendo mejor los contenidos cuando escucho explicaciones y veo ejemplos. Intento resolver las actividades por mi cuenta y uso ejercicios para comprobar lo que aprendí.</p>
+            </div>
+          </div>
+          <div class="row">
+            <h3 id="dificultades">Dificultades</h3>
+            <div>
+              <p>Me cuesta entender textos académicos largos, sobre todo cuando traen conceptos nuevos. A veces me distraigo mientras estudio y necesito organizar mejor mis apuntes.</p>
+            </div>
+          </div>
+          <div class="row" style="border-bottom:0;padding-bottom:0">
+            <h3 id="metas">Metas SMART</h3>
+            <div>
+              <p>Son tres metas para tres semanas, cada una con su forma de medir si voy avanzando. Abajo puedo marcar las semanas en que cumplí cada una.</p>
+            </div>
+          </div>
+          <div class="metas">
+            <div class="meta">
+              <h4>Meta 1. Mejorar la comprensión lectora</h4>
+              <p>Durante las próximas tres semanas leeré un texto académico durante 15 minutos, tres veces por semana. Después de cada lectura escribiré la idea principal en tres o cuatro oraciones. Revisaré mi progreso comprobando si puedo explicar las ideas centrales con mis propias palabras.</p>
+              <div class="chips" data-k="m1" role="group" aria-label="Semanas cumplidas de la meta 1">
+                <button>Semana 1</button>
+                <button>Semana 2</button>
+                <button>Semana 3</button>
+              </div>
+              <p class="cnt ui"></p>
+            </div>
+            <div class="meta">
+              <h4>Meta 2. Mejorar la organización de mis apuntes</h4>
+              <p>Durante las próximas tres semanas tomaré apuntes en al menos dos sesiones de estudio por semana. Usaré palabras clave y registraré máximo cinco ideas principales por tema. Revisaré mi progreso viendo si mis apuntes me permiten recordar y explicar los contenidos.</p>
+              <div class="chips" data-k="m2" role="group" aria-label="Semanas cumplidas de la meta 2">
+                <button>Semana 1</button>
+                <button>Semana 2</button>
+                <button>Semana 3</button>
+              </div>
+              <p class="cnt ui"></p>
+            </div>
+            <div class="meta">
+              <h4>Meta 3. Comprobar los conocimientos adquiridos</h4>
+              <p>Durante las próximas tres semanas haré evaluaciones de cinco preguntas sobre los temas estudiados, al menos dos veces por semana. Revisaré mis respuestas para identificar los conceptos que necesito reforzar.</p>
+              <div class="chips" data-k="m3" role="group" aria-label="Semanas cumplidas de la meta 3">
+                <button>Semana 1</button>
+                <button>Semana 2</button>
+                <button>Semana 3</button>
+              </div>
+              <p class="cnt ui"></p>
+            </div>
+          </div>
+          <div class="row">
+            <h3 id="tiempo">Organización del tiempo</h3>
+            <div>
+              <p>Cada semana haré una planificación para ver qué tengo pendiente y definir prioridades según su importancia y su fecha de entrega.</p>
+              <p>Estudiaré en sesiones de 25 minutos con descansos de cinco. Después de cuatro sesiones tomaré un descanso más largo. Al terminar la semana revisaré lo que hice y los objetivos que debo mejorar.</p>
+              <div class="strip" role="img" aria-label="Cuatro sesiones de 25 minutos con descansos de cinco minutos y un descanso largo al final">
+                <b style="flex:25">25</b>
+                <i style="flex:5">5</i>
+                <b style="flex:25">25</b>
+                <i style="flex:5">5</i>
+                <b style="flex:25">25</b>
+                <i style="flex:5">5</i>
+                <b style="flex:25">25</b>
+                <i class="long" style="flex:14">largo</i>
+              </div>
+              <p class="cap">Minutos de estudio (oscuro), descansos cortos (amarillo) y descanso largo.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="fase-2" data-t="Fase 2. Ejecución y seguimiento">
+        <div class="wrap">
+          <h2>Fase 2. Ejecución y seguimiento</h2>
+          <div class="row">
+            <h3 id="texto">Texto académico seleccionado</h3>
+            <div>
+              <dl class="dl">
+                <dt>Título</dt>
+                <dd>Big data en ciencias sociales. Una introducción a la automatización de análisis de datos de texto mediante procesamiento de lenguaje natural y aprendizaje automático.</dd>
+                <dt>Autora</dt>
+                <dd>Alba Taboada Villamarín</dd>
+                <dt>Año</dt>
+                <dd>2024</dd>
+                <dt>Publicación</dt>
+                <dd>Revista CENTRA de Ciencias Sociales, volumen 3, número 1, páginas 51-75</dd>
+                <dt>Enlace</dt>
+                <dd><a href="https://doi.org/10.54790/rccs.51" target="_blank" rel="noopener">https://doi.org/10.54790/rccs.51</a></dd>
+              </dl>
+              <p style="margin-top:1rem">Escogí este artículo porque habla de cómo procesar grandes cantidades de información con inteligencia artificial y aprendizaje automático. Me llamó la atención que explica cómo los sistemas pueden analizar textos, encontrar patrones y organizar información. Son temas que se relacionan con mi formación en Inteligencia Artificial y Ciencia de Datos.</p>
+            </div>
+          </div>
+          <div class="row">
+            <h3 id="lectura">Lectura crítica</h3>
+            <div>
+              <p>El artículo presenta el procesamiento de lenguaje natural como un campo que une la informática y la lingüística para analizar el lenguaje humano con sistemas computacionales. La autora explica que esta tecnología sirve para trabajar con grandes cantidades de texto y encontrar información que sería difícil organizar a mano.</p>
+              <p>Lo que más me llamó la atención fue lo importante que es preparar los datos antes de analizarlos. La autora explica que hay que limpiar los textos, quitar lo que no aporta información y dividirlos en partes más pequeñas para que sea más fácil procesarlos.</p>
+              <p>También presenta dos enfoques de aprendizaje automático: el supervisado y el no supervisado. El primero usa datos que ya tienen etiquetas para hacer predicciones. El segundo sirve para encontrar grupos y patrones en datos que no están clasificados de antemano.</p>
+              <p>Creo que estas herramientas tienen usos importantes para analizar información. Aun así, los resultados no se deben aceptar sin revisarlos, porque interpretar los patrones y elegir los temas sigue dependiendo del criterio del investigador. Además, si los datos se preparan mal, la calidad de los resultados baja.</p>
+            </div>
+          </div>
+          <div class="row">
+            <h3 id="apuntes">Toma de apuntes</h3>
+            <ol class="notes" id="notes">
+              <li>El <mark>procesamiento de lenguaje natural</mark> combina informática y lingüística para analizar el lenguaje humano con sistemas computacionales.</li>
+              <li>Los datos de texto pueden salir de <mark>redes sociales</mark>, páginas web, documentos históricos, foros y archivos audiovisuales transcritos.</li>
+              <li>La información se puede extraer con <mark>API</mark> (interfaces de programación de aplicaciones), <mark>web scraping</mark> o descargas directas.</li>
+              <li>La <mark>limpieza de textos</mark> quita lo que no sirve y deja la información lista para analizarla.</li>
+              <li>La <mark>tokenización</mark> divide los textos en palabras o grupos de palabras para que sea más fácil procesarlos.</li>
+              <li>El <mark>aprendizaje no supervisado</mark> encuentra patrones y agrupa información sin etiquetas previas.</li>
+              <li>El <mark>aprendizaje supervisado</mark> usa datos ya clasificados para entrenar modelos que predicen la categoría de nuevas observaciones.</li>
+              <li>Interpretar los resultados requiere al <mark>investigador</mark>, porque los algoritmos por sí solos no determinan el significado de los patrones.</li>
+            </ol>
+          </div>
+          <details>
+            <summary><h3 id="parafrasis">Paráfrasis</h3></summary>
+            <div>
+              <p>La autora explica que el procesamiento de lenguaje natural hace posible que los computadores analicen información escrita en lenguaje humano. Para eso se usan varios procedimientos que preparan los textos y los convierten en datos que una máquina pueda procesar.</p>
+              <p>Uno de ellos es la tokenización, que consiste en dividir un texto en palabras o grupos de palabras. Así los sistemas pueden organizar la información y hacer cálculos con ella. Después, con técnicas de aprendizaje automático, se pueden identificar temas, clasificar textos y reconocer elementos importantes dentro de grandes conjuntos de información.</p>
+            </div>
+          </details>
+          <details>
+            <summary><h3 id="resumen">Resumen</h3></summary>
+            <div>
+              <p>El artículo de Alba Taboada Villamarín explica cómo se usa el procesamiento de lenguaje natural para analizar grandes cantidades de información escrita. Presenta herramientas para trabajar con textos, las fuentes de donde se pueden sacar los datos y los procedimientos para extraerlos, limpiarlos y prepararlos.</p>
+              <p>También explica cómo se aplica el aprendizaje automático. Entre las técnicas están el aprendizaje supervisado y el no supervisado, que sirven para clasificar textos, reconocer entidades e identificar temas. Al final, la autora señala que, aunque estas herramientas facilitan analizar grandes volúmenes de información, hay que revisar e interpretar sus resultados para no llegar a conclusiones equivocadas.</p>
+            </div>
+          </details>
+          <div class="row" style="margin-top:1rem">
+            <h3 id="tecnicas">Relación entre las técnicas</h3>
+            <div>
+              <dl class="tec">
+                <div>
+                  <dt>Lectura crítica</dt>
+                  <dd>Me permite comprender y evaluar las ideas del artículo.</dd>
+                </div>
+                <div>
+                  <dt>Toma de apuntes</dt>
+                  <dd>Organiza la información importante.</dd>
+                </div>
+                <div>
+                  <dt>Paráfrasis</dt>
+                  <dd>Me deja explicar los conceptos con mis palabras.</dd>
+                </div>
+                <div>
+                  <dt>Resumen</dt>
+                  <dd>Reúne las ideas principales de forma breve.</dd>
+                </div>
+              </dl>
+              <p>Las cuatro técnicas se complementan durante el aprendizaje. Usadas juntas, me ayudan a entender mejor un texto académico, a identificar los conceptos importantes y a guardar lo necesario para repasarlo después.</p>
+            </div>
+          </div>
+          <div class="row">
+            <h3 id="seguimiento">Seguimiento de la comprensión</h3>
+            <div>
+              <p>Al trabajar con el artículo puedo ver qué conceptos necesitan más atención: la tokenización, la extracción de datos y las diferencias entre aprendizaje supervisado y no supervisado.</p>
+              <p>Para comprobar si entendí, puedo intentar explicar estos conceptos sin mirar el texto y usar ejemplos que los relacionen con situaciones prácticas. Si tengo dificultades, puedo volver a leer las secciones correspondientes y buscar explicaciones adicionales. Una de esas pruebas está en la <a href="#autoevaluacion">Fase 3</a>.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="fase-3" data-t="Fase 3. Autoevaluación y ajustes">
+        <div class="wrap">
+          <h2>Fase 3. Autoevaluación y ajustes</h2>
+          <div class="row">
+            <h3 id="evaluacion">Evaluación del aprendizaje</h3>
+            <div>
+              <p>Estas estrategias me permiten abordar los textos académicos con más orden. La lectura crítica me ayuda a evaluar la información, los apuntes facilitan el repaso, y la paráfrasis y el resumen me sirven para comprobar si entendí las ideas principales.</p>
+              <p>La planificación del tiempo también me ayuda a repartir las actividades y a mantenerme organizado durante las sesiones de estudio.</p>
+            </div>
+          </div>
+          <div class="row">
+            <h3 id="mejoras">Dificultades y mejoras</h3>
+            <div>
+              <p>Debo seguir trabajando en la comprensión de textos extensos, la concentración durante las sesiones de estudio y la organización de mis apuntes. Para mejorar:</p>
+              <ul class="plain">
+                <li>leeré con más frecuencia;</li>
+                <li>usaré ejemplos para entender los conceptos nuevos;</li>
+                <li>comprobaré lo que sé con pequeñas evaluaciones;</li>
+                <li>revisaré mis metas cada semana para ver los avances y hacer ajustes.</li>
+              </ul>
+            </div>
+          </div>
+          <div class="row">
+            <h3 id="autoevaluacion">Autoevaluación</h3>
+            <div>
+              <p>Cinco preguntas tomadas al azar de mis ocho apuntes del artículo. Primero intento responder con mis propias palabras; luego muestro mis apuntes y marco cómo me fue.</p>
+              <div class="quiz" aria-live="polite">
+                <p id="qmeta"></p>
+                <p id="q"></p>
+                <div id="ans" hidden></div>
+                <div class="acts" id="acts"></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="uso-ia" data-t="Uso crítico y responsable de la IA">
+        <div class="wrap">
+          <h2>Uso crítico y responsable de la inteligencia artificial</h2>
+          <div class="row">
+            <h3>Herramienta utilizada</h3>
+            <div>
+              <p>ChatGPT.</p>
+              <p>La usé como apoyo para organizar la estructura del trabajo, formular las metas SMART, seleccionar un artículo académico relacionado con mi formación y organizar las ideas principales de las actividades de lectura.</p>
+            </div>
+          </div>
+          <details style="max-width:68rem">
+            <summary><h3>Prompts utilizados</h3></summary>
+            <div>
+              <ul class="plain">
+                <li>Ayúdame a formular metas SMART relacionadas con la comprensión lectora y los hábitos de estudio.</li>
+                <li>Ayúdame a organizar una estrategia de planificación del tiempo.</li>
+                <li>Selecciona un artículo académico relacionado con inteligencia artificial y ciencia de datos.</li>
+                <li>Ayúdame a identificar las ideas principales de un artículo académico y organizar una lectura crítica, apuntes, paráfrasis y resumen.</li>
+              </ul>
+            </div>
+          </details>
+          <div class="row" style="margin-top:1rem">
+            <h3>Revisión y modificaciones</h3>
+            <div>
+              <p>Lo que generó la herramienta me sirvió de apoyo para armar el documento. Consulté el artículo que escogí para comparar su contenido y organizar las actividades de lectura.</p>
+              <p>Adapté las propuestas a mis necesidades y experiencias, y traté de conservar mis propias ideas y reflexiones.</p>
+            </div>
+          </div>
+          <div class="row">
+            <h3>Mi criterio</h3>
+            <div>
+              <p>La inteligencia artificial sirve como herramienta de apoyo, pero no reemplaza la lectura, la comprensión ni la evaluación personal de la información.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="conclusion" data-t="Conclusión">
+        <div class="wrap">
+          <h2>Conclusión</h2>
+          <div class="lead">
+            <p>Reconocer mis fortalezas y dificultades me sirvió para fijar objetivos y escoger estrategias que mejoren mi aprendizaje. Planificar el tiempo y usar técnicas de lectura y escritura me ayuda a estudiar con más orden.</p>
+            <p>Evaluar mi propio proceso me permite ver qué dificultades siguen ahí y hacer ajustes para seguir mejorando. Estas estrategias son importantes para fortalecer mi aprendizaje autónomo durante la formación universitaria.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="sec" id="referencias" data-t="Referencias bibliográficas">
+        <div class="wrap">
+          <h2>Referencias bibliográficas</h2>
+          <p class="ref">Taboada Villamarín, A. (2024). Big data en ciencias sociales. Una introducción a la automatización de análisis de datos de texto mediante procesamiento de lenguaje natural y aprendizaje automático. <i>Revista CENTRA de Ciencias Sociales, 3</i>(1), 51-75. <a href="https://doi.org/10.54790/rccs.51" target="_blank" rel="noopener">https://doi.org/10.54790/rccs.51</a></p>
+          <p class="ref">Universidad del Cauca. (s. f.). <i>Técnicas de organización del tiempo</i>. Sistema de Gestión del Aprendizaje (SISGA). <a href="https://www.unicauca.edu.co/campusvirtual/mod/book/tool/print/index.php?id=5452" target="_blank" rel="noopener">https://www.unicauca.edu.co/campusvirtual/mod/book/tool/print/index.php?id=5452</a></p>
+          <p class="foot">Juan Esteban Martinez · Técnicas de Aprendizaje Autónomo · Universidad del Cauca</p>
+        </div>
+      </section>
+    </main>
+  </div>
+<script>
+(()=>{
+const $ = (selector, root = document) => root.querySelector(selector);
+const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
+const store = {
+  get(key, fallback) {
+    try {
+      const value = localStorage.getItem('guia:' + key);
+      return value == null ? fallback : JSON.parse(value);
+    } catch (error) {
+      return fallback;
+    }
+  },
+  set(key, value) {
+    try {
+      localStorage.setItem('guia:' + key, JSON.stringify(value));
+    } catch (error) {}
+  }
+};
+
+const sections = $$('.sec');
+const toc = $('#toc');
+
+sections.forEach((section, index) => {
+  const item = document.createElement('li');
+  item.dataset.id = section.id;
+  item.innerHTML = `<a href="#${section.id}">${section.dataset.t}</a>`;
+
+  const subsections = $$('h3[id]', section);
+  if (subsections.length) {
+    item.insertAdjacentHTML(
+      'beforeend',
+      '<ul>' +
+        subsections
+          .map(heading => `<li><a href="#${heading.id}">${heading.textContent}</a></li>`)
+          .join('') +
+        '</ul>'
+    );
+  }
+
+  toc.append(item);
+
+  const previous = sections[index - 1];
+  const next = sections[index + 1];
+  section.insertAdjacentHTML(
+    'beforeend',
+    `<nav class="pn" aria-label="Navegar entre secciones">${
+      previous
+        ? `<a href="#${previous.id}" rel="prev"><small>Anterior</small>${previous.dataset.t}</a>`
+        : ''
+    }${
+      next
+        ? `<a href="#${next.id}" rel="next"><small>Siguiente</small>${next.dataset.t}</a>`
+        : ''
+    }</nav>`
+  );
+});
+
+const seen = new Set(store.get('seen', []));
+
+function paintProgress() {
+  const count = seen.size;
+  const percentage = Math.round((count / sections.length) * 100);
+
+  $$('.pbar i').forEach(bar => {
+    bar.style.width = percentage + '%';
+  });
+  $$('.ptxt').forEach(text => {
+    text.textContent = count + ' de ' + sections.length + ' secciones vistas';
+  });
+  $$('#toc>li').forEach(item => {
+    $('a', item).classList.toggle('seen', seen.has(item.dataset.id));
+  });
+}
+
+function setCurrentSection(id) {
+  $$('#toc>li').forEach(item => {
+    const isCurrent = item.dataset.id === id;
+    const link = $('a', item);
+
+    item.classList.toggle('on', isCurrent);
+    if (isCurrent) {
+      link.setAttribute('aria-current', 'true');
+    } else {
+      link.removeAttribute('aria-current');
+    }
+  });
+
+  if (!seen.has(id)) {
+    seen.add(id);
+    store.set('seen', [...seen]);
+  }
+
+  paintProgress();
+}
+
+const observer = new IntersectionObserver(
+  entries => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        setCurrentSection(entry.target.id);
+      }
+    });
+  },
+  { rootMargin: '-40% 0px -55% 0px' }
+);
+
+sections.forEach(section => observer.observe(section));
+addEventListener(
+  'scroll',
+  () => {
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) {
+      setCurrentSection(sections[sections.length - 1].id);
+    }
+  },
+  { passive: true }
+);
+setCurrentSection('portada');
+
+const menuButton = $('.menu');
+const closeMenuButton = $('.nav-close');
+const rail = $('#rail');
+const topBar = $('.top');
+const main = $('main');
+const scrim = $('.scrim');
+const mobileViewport = matchMedia('(max-width: 60rem)');
+const isMenuOpen = () => document.body.classList.contains('nav-open');
+
+function setMenuOpen(open, restoreFocus = false) {
+  document.body.classList.toggle('nav-open', open);
+  menuButton.setAttribute('aria-expanded', String(open));
+  topBar.inert = open;
+  main.inert = open;
+
+  if (open) {
+    rail.setAttribute('role', 'dialog');
+    rail.setAttribute('aria-modal', 'true');
+    closeMenuButton.focus();
+  } else {
+    rail.removeAttribute('role');
+    rail.removeAttribute('aria-modal');
+    if (restoreFocus) {
+      menuButton.focus();
+    }
+  }
+}
+
+function getRailFocusableElements() {
+  return $$('a[href], button:not([disabled])', rail).filter(element =>
+    element.getClientRects().length
+  );
+}
+
+menuButton.addEventListener('click', () => {
+  setMenuOpen(!isMenuOpen());
+});
+closeMenuButton.addEventListener('click', () => {
+  setMenuOpen(false, true);
+});
+scrim.addEventListener('click', () => {
+  setMenuOpen(false, true);
+});
+mobileViewport.addEventListener('change', event => {
+  if (!event.matches && isMenuOpen()) {
+    setMenuOpen(false);
+  }
+});
+toc.addEventListener('click', event => {
+  if (event.target.closest('a')) {
+    setMenuOpen(false, true);
+  }
+});
+
+addEventListener('keydown', event => {
+  if (!isMenuOpen()) {
+    return;
+  }
+
+  if (event.key === 'Escape') {
+    setMenuOpen(false, true);
+    return;
+  }
+
+  if (event.key === 'Tab') {
+    const focusableElements = getRailFocusableElements();
+    const first = focusableElements[0];
+    const last = focusableElements[focusableElements.length - 1];
+
+    const focusIsOutsideRail = !rail.contains(document.activeElement);
+    if (event.shiftKey && (document.activeElement === first || focusIsOutsideRail)) {
+      event.preventDefault();
+      last.focus();
+    } else if (
+      !event.shiftKey &&
+      (document.activeElement === last || focusIsOutsideRail)
+    ) {
+      event.preventDefault();
+      first.focus();
+    }
+  }
+});
+
+const openHash = () => {
+  const target = document.getElementById(decodeURIComponent(location.hash.slice(1)));
+  const details = target && target.closest('details');
+  if (details) {
+    details.open = true;
+  }
+};
+addEventListener('hashchange', openHash);
+openHash();
+
+const root = document.documentElement;
+const colorScheme = matchMedia('(prefers-color-scheme: dark)');
+const isDark = () =>
+  root.dataset.theme ? root.dataset.theme === 'dark' : colorScheme.matches;
+
+function paintTheme() {
+  const dark = isDark();
+  $$('.theme').forEach(button => {
+    button.textContent = dark ? 'Modo claro' : 'Modo oscuro';
+    button.setAttribute(
+      'aria-label',
+      dark ? 'Cambiar a modo claro' : 'Cambiar a modo oscuro'
+    );
+  });
+}
+
+$$('.theme').forEach(button => {
+  button.addEventListener('click', () => {
+    root.dataset.theme = isDark() ? 'light' : 'dark';
+    store.set('theme', root.dataset.theme);
+    paintTheme();
+  });
+});
+colorScheme.addEventListener('change', paintTheme);
+paintTheme();
+
+const goals = store.get('metas', {});
+$$('.chips').forEach(group => {
+  const key = group.dataset.k;
+  const state = goals[key] || [0, 0, 0];
+  const output = $('.cnt', group.parentNode);
+  const buttons = $$('button', group);
+
+  const updateGoal = () => {
+    buttons.forEach((button, index) => {
+      button.setAttribute('aria-pressed', String(!!state[index]));
+    });
+    output.textContent = state.filter(Boolean).length + ' de 3 semanas cumplidas';
+  };
+
+  buttons.forEach((button, index) => {
+    button.addEventListener('click', () => {
+      state[index] = state[index] ? 0 : 1;
+      goals[key] = state;
+      store.set('metas', goals);
+      updateGoal();
+    });
+  });
+
+  updateGoal();
+});
+
+const questions = [
+  '¿Qué conocimientos combina el procesamiento de lenguaje natural?',
+  '¿De dónde pueden salir los datos de texto?',
+  '¿Cómo se puede extraer la información de esas fuentes?',
+  '¿Para qué sirve la limpieza de textos?',
+  '¿Qué hace la tokenización?',
+  '¿Qué permite hacer el aprendizaje no supervisado?',
+  '¿Para qué sirve el aprendizaje supervisado?',
+  '¿Por qué los resultados necesitan al investigador?'
+];
+const answers = $$('#notes li').map(note => note.textContent);
+const questionCount = 5;
+
+function pickQuestions() {
+  const indices = [...questions.keys()];
+  for (let index = indices.length - 1; index > 0; index--) {
+    const randomIndex = Math.floor(Math.random() * (index + 1));
+    [indices[index], indices[randomIndex]] = [indices[randomIndex], indices[index]];
+  }
+  return indices.slice(0, questionCount);
+}
+
+let selectedQuestions = store.get('sel', null);
+let results = store.get('quiz', []);
+if (
+  !Array.isArray(selectedQuestions) ||
+  selectedQuestions.length !== questionCount ||
+  selectedQuestions.some(index => !(index >= 0 && index < questions.length)) ||
+  !Array.isArray(results) ||
+  results.length > questionCount
+) {
+  selectedQuestions = pickQuestions();
+  results = [];
+  store.set('sel', selectedQuestions);
+  store.set('quiz', results);
+}
+
+const quizMeta = $('#qmeta');
+const quizQuestion = $('#q');
+const quizAnswer = $('#ans');
+const quizActions = $('#acts');
+
+function createButton(text, handler, className = '') {
+  const button = document.createElement('button');
+  button.textContent = text;
+  button.className = 'btn ' + className;
+  button.addEventListener('click', handler);
+  return button;
+}
+
+function nextQuestion(correct) {
+  results.push(correct);
+  store.set('quiz', results);
+  drawQuiz(true);
+}
+
+function drawQuiz(focus) {
+  quizActions.replaceChildren();
+  quizAnswer.hidden = true;
+  quizAnswer.replaceChildren();
+
+  const index = results.length;
+  if (index >= questionCount) {
+    const toReview = selectedQuestions
+      .filter((_, resultIndex) => !results[resultIndex])
+      .map(questionIndex => questions[questionIndex]);
+
+    quizMeta.textContent = 'Resultado';
+    quizQuestion.textContent =
+      'Expliqué bien ' + results.filter(Boolean).length + ' de ' + questionCount + ' ideas.';
+    quizAnswer.hidden = false;
+    quizAnswer.innerHTML = toReview.length
+      ? '<p>Me falta repasar:</p><ul class="plain">' +
+        toReview.map(question => '<li>' + question + '</li>').join('') +
+        '</ul><p><a href="#apuntes">Volver a mis apuntes</a></p>'
+      : '<p>En esta ronda no me quedó ninguna idea por repasar.</p>';
+    quizActions.append(
+      createButton('Repetir la autoevaluación', () => {
+        selectedQuestions = pickQuestions();
+        results = [];
+        store.set('sel', selectedQuestions);
+        store.set('quiz', results);
+        drawQuiz(true);
+      })
+    );
+  } else {
+    quizMeta.textContent = 'Pregunta ' + (index + 1) + ' de ' + questionCount;
+    quizQuestion.textContent = questions[selectedQuestions[index]];
+    quizActions.append(
+      createButton('Mostrar mis apuntes', () => {
+        quizAnswer.textContent = answers[selectedQuestions[index]];
+        quizAnswer.hidden = false;
+        quizActions.replaceChildren(
+          createButton('Lo expliqué bien', () => nextQuestion(true)),
+          createButton('Necesito repasar', () => nextQuestion(false), 'alt')
+        );
+        quizActions.firstChild.focus();
+      })
+    );
+  }
+
+  if (focus) {
+    quizActions.firstChild.focus();
+  }
+}
+
+drawQuiz(false);
+})();
+</script>
+</body>
+</html>
