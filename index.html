@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>Guía interactiva de autorregulación académica</title>
+  <title>Protocolo colaborativo de gestión del tiempo y metas</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Newsreader:ital,opsz,wght@0,6..72,400..600;1,6..72,400..600&display=swap" rel="stylesheet">
@@ -21,26 +21,33 @@
       box-sizing: border-box;
       padding-top: env(safe-area-inset-top, 0px);
       padding-bottom: env(safe-area-inset-bottom, 0px);
+      color-scheme: light;
     }
 
     @media (prefers-color-scheme: dark) {
       :root:not([data-theme=light]) {
-        --paper: #111816;
-        --ink: #E6EAE2;
-        --rail: #0A0F0E;
-        --line: #2B3733;
-        --mute: #9AA8A3;
-        --soft: #18211F;
+        --paper: #131A18;
+        --ink: #E3E9E2;
+        --rail: #0B1110;
+        --line: #34403C;
+        --mute: #A1AFA9;
+        --soft: #1A2421;
+        --hl: #E6CD68;
+        --link: #E8D48A;
+        color-scheme: dark;
       }
     }
 
     :root[data-theme=dark] {
-      --paper: #111816;
-      --ink: #E6EAE2;
-      --rail: #0A0F0E;
-      --line: #2B3733;
-      --mute: #9AA8A3;
-      --soft: #18211F;
+      --paper: #131A18;
+      --ink: #E3E9E2;
+      --rail: #0B1110;
+      --line: #34403C;
+      --mute: #A1AFA9;
+      --soft: #1A2421;
+      --hl: #E6CD68;
+      --link: #E8D48A;
+      color-scheme: dark;
     }
 
     *,
@@ -85,6 +92,24 @@
 
     a {
       text-underline-offset: .2em;
+    }
+
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme=light]) main a {
+        color: var(--link);
+      }
+
+      :root:not([data-theme=light]) main a:hover {
+        color: var(--hl);
+      }
+    }
+
+    :root[data-theme=dark] main a {
+      color: var(--link);
+    }
+
+    :root[data-theme=dark] main a:hover {
+      color: var(--hl);
     }
 
     :focus-visible {
@@ -156,6 +181,7 @@
       padding: .35rem .6rem;
       border-left: 3px solid transparent;
       text-decoration: none;
+      color: inherit;
       font: 500 .95rem/1.3 "Bricolage Grotesque", sans-serif;
     }
 
@@ -779,8 +805,8 @@
   <div class="shell">
     <aside class="rail" id="rail" aria-label="Tabla de contenidos">
       <div class="brand">
-        Guía de autorregulación académica
-        <small>Juan Esteban Martinez · Universidad del Cauca</small>
+        Protocolo colaborativo
+        <small>Gestión del tiempo y metas · Juan Esteban Martinez · Universidad del Cauca</small>
       </div>
       <button class="nav-close" type="button">Cerrar contenido</button>
       <button class="theme" type="button">Modo oscuro</button>
@@ -788,7 +814,7 @@
         <div class="pbar" aria-hidden="true"><i></i></div>
         <span class="ptxt ui"></span>
       </div>
-      <nav class="toc" aria-label="Secciones de la guía">
+      <nav class="toc" aria-label="Secciones de la actividad">
         <ul id="toc"></ul>
       </nav>
     </aside>
@@ -796,8 +822,8 @@
     <main>
       <section class="sec cover" id="portada" data-t="Portada">
         <div class="wrap">
-          <h1><span>Guía interactiva de autorregulación académica</span></h1>
-          <p class="sub">Estrategias para fortalecer el aprendizaje autónomo</p>
+          <h1><span>Protocolo colaborativo de gestión del tiempo y metas</span></h1>
+          <p class="sub">Planificación, metas y trabajo en equipo desde la autorregulación académica</p>
           <dl class="dl">
             <dt>Estudiante</dt>
             <dd>Juan Esteban Martinez</dd>
@@ -811,36 +837,43 @@
           <div class="row" style="margin-top:2.5rem">
             <h3>Presentación</h3>
             <div>
-              <p>Aprender de forma autónoma empieza por reconocer en qué soy fuerte y en qué me cuesta, ponerme objetivos y organizar mi tiempo. Para hacerlo me apoyo en estrategias que ayudan a comprender, a ordenar la información y a evaluar lo que aprendí.</p>
-              <p>En esta guía muestro estrategias para mejorar mis hábitos de estudio y aplico técnicas de lectura y escritura a un artículo académico sobre procesamiento de lenguaje natural y aprendizaje automático. Todo está organizado en tres fases.</p>
+              <p>Esta entrega presenta un protocolo colaborativo para organizar el tiempo y las metas de un equipo de estudiantes. Para construirlo retomo las estrategias de autorregulación que trabajé antes: reconocer fortalezas y dificultades, definir metas, planificar el tiempo y evaluar los avances.</p>
+              <p>El protocolo explica cómo organizar el trabajo, cómo aprender en comunidad, qué herramientas digitales pueden apoyar el proceso y cómo hacer seguimiento a las metas. Las tres fases que aparecen primero son la base de autorregulación que se retoma y se aplica al trabajo colaborativo.</p>
             </div>
           </div>
           <ol class="ruta">
             <li>
               <a href="#fase-1">
-                <b>Planificación</b>
+                <b>Base: planificación y metas</b>
                 <span>Fortalezas, dificultades, metas SMART y organización del tiempo</span>
               </a>
             </li>
             <li>
               <a href="#fase-2">
-                <b>Ejecución y seguimiento</b>
+                <b>Base: ejecución y seguimiento</b>
                 <span>Lectura crítica, apuntes, paráfrasis y resumen de un artículo</span>
               </a>
             </li>
             <li>
               <a href="#fase-3">
-                <b>Autoevaluación y ajustes</b>
+                <b>Base: autoevaluación y ajustes</b>
                 <span>Qué aprendí, qué me falta y una autoevaluación para practicar</span>
+              </a>
+            </li>
+            <li>
+              <a href="#protocolo">
+                <b>Protocolo colaborativo</b>
+                <span>Equipo, comunidad de aprendizaje, herramientas y seguimiento de metas</span>
               </a>
             </li>
           </ol>
         </div>
       </section>
 
-      <section class="sec" id="fase-1" data-t="Fase 1. Planificación">
+      <section class="sec" id="fase-1" data-t="Fase 1. Planificación y metas">
         <div class="wrap">
-          <h2>Fase 1. Planificación</h2>
+          <h2>Fase 1. Planificación y metas</h2>
+          <p class="lead" style="margin-bottom:1.5rem">Las tres fases de esta parte reúnen las estrategias de autorregulación que ya había trabajado. Las retomo como base para el protocolo, porque antes de organizar un equipo necesito entender cómo planifico, ejecuto y evalúo mi propio aprendizaje.</p>
           <div class="row">
             <h3 id="fortalezas">Fortalezas</h3>
             <div>
@@ -1047,33 +1080,165 @@
             <h3>Herramienta utilizada</h3>
             <div>
               <p>ChatGPT.</p>
-              <p>La usé como apoyo para organizar la estructura del trabajo, formular las metas SMART, seleccionar un artículo académico relacionado con mi formación y organizar las ideas principales de las actividades de lectura.</p>
+              <p>La usé como herramienta de apoyo para desarrollar algunas ideas, aclarar conceptos y redactar o mejorar varios textos de esta página.</p>
+            </div>
+          </div>
+          <div class="row">
+            <h3>Propósito</h3>
+            <div>
+              <p>Todavía estoy desarrollando mis habilidades de escritura académica y a veces me cuesta expresar lo que quiero decir de forma clara y ordenada. Por eso recurrí a ChatGPT para que me ayudara a redactar y a mejorar la claridad de algunas explicaciones.</p>
+              <p>También utilicé la herramienta para:</p>
+              <ul class="plain">
+                <li>organizar y estructurar el contenido de la actividad;</li>
+                <li>desarrollar algunas ideas y aclarar conceptos;</li>
+                <li>organizar las metas y las estrategias de aprendizaje;</li>
+                <li>revisar la coherencia y la claridad de algunos textos.</li>
+              </ul>
             </div>
           </div>
           <details style="max-width:68rem">
             <summary><h3>Prompts utilizados</h3></summary>
             <div>
               <ul class="plain">
+                <li>Ayúdame a organizar y estructurar el contenido de la actividad.</li>
                 <li>Ayúdame a formular metas SMART relacionadas con la comprensión lectora y los hábitos de estudio.</li>
                 <li>Ayúdame a organizar una estrategia de planificación del tiempo.</li>
-                <li>Selecciona un artículo académico relacionado con inteligencia artificial y ciencia de datos.</li>
                 <li>Ayúdame a identificar las ideas principales de un artículo académico y organizar una lectura crítica, apuntes, paráfrasis y resumen.</li>
+                <li>Ayúdame a mejorar la redacción y la claridad de estos párrafos.</li>
               </ul>
             </div>
           </details>
           <div class="row" style="margin-top:1rem">
-            <h3>Revisión y modificaciones</h3>
+            <h3>Revisión personal</h3>
             <div>
-              <p>Lo que generó la herramienta me sirvió de apoyo para armar el documento. Consulté el artículo que escogí para comparar su contenido y organizar las actividades de lectura.</p>
-              <p>Adapté las propuestas a mis necesidades y experiencias, y traté de conservar mis propias ideas y reflexiones.</p>
+              <p>Revisé los textos generados antes de usarlos. No los copié tal cual: adapté la redacción a mis propias ideas y necesidades, y decidí qué sugerencias conservar, cuáles modificar y cuáles descartar según mi experiencia y lo que pedía la actividad.</p>
+              <p>También ajusté las metas y los textos para que tuvieran sentido con lo que yo quería contar. Para mí, la IA fue una herramienta de apoyo y no un reemplazo de mi participación.</p>
             </div>
           </div>
           <div class="row">
-            <h3>Mi criterio</h3>
+            <h3>Reflexión personal</h3>
             <div>
-              <p>La inteligencia artificial sirve como herramienta de apoyo, pero no reemplaza la lectura, la comprensión ni la evaluación personal de la información.</p>
+              <p>La IA me ayudó a comunicar mejor mis ideas y a avanzar cuando no sabía cómo empezar un párrafo. También entendí que debo revisar críticamente sus respuestas, porque puede equivocarse o dar explicaciones muy generales.</p>
+              <p>Por eso procuro comprobar la información, escribir con mis propias palabras y seguir practicando mi escritura. Usar la IA como apoyo está bien; dejar que escriba todo por mí no me ayudaría a aprender a trabajar de forma autónoma.</p>
             </div>
           </div>
+        </div>
+      </section>
+
+      <section class="sec" id="protocolo" data-t="Protocolo colaborativo">
+        <div class="wrap">
+          <h2>Protocolo colaborativo de gestión del tiempo y metas</h2>
+          <div class="lead">
+            <p>Esta es la propuesta central de la entrega: un protocolo para organizar el tiempo y las metas de un equipo de estudiantes. Retoma las estrategias de autorregulación de las fases anteriores y las aplica a la planificación, la comunicación y el seguimiento del trabajo.</p>
+            <p>Los roles y las herramientas que menciono son propuestas para un equipo hipotético; no describen a integrantes reales.</p>
+          </div>
+
+          <div class="row">
+            <h3 id="equipo">Organización del trabajo en equipo</h3>
+            <div>
+              <p>El objetivo común sería entregar un proyecto académico completo, comprensible y a tiempo. Los roles que propongo son coordinador, investigador, redactor y diseñador. Son solo un ejemplo: cada integrante puede asumir una tarea principal y, si hace falta, apoyar otra.</p>
+              <dl class="tec">
+                <div>
+                  <dt>Objetivo común</dt>
+                  <dd>Cumplir la entrega con aportes de todos y un producto que se entienda.</dd>
+                </div>
+                <div>
+                  <dt>Distribución de responsabilidades</dt>
+                  <dd>El coordinador organiza las reuniones; el investigador busca y selecciona fuentes; el redactor une y corrige los textos; el diseñador prepara la presentación visual.</dd>
+                </div>
+                <div>
+                  <dt>Coordinación de actividades</dt>
+                  <dd>Una reunión breve al inicio de la semana para repartir tareas y otra al final para revisar avances y responsabilidades.</dd>
+                </div>
+                <div>
+                  <dt>Fechas de entrega</dt>
+                  <dd>Cada tarea tiene una fecha y una persona responsable; las entregas internas se programan antes de la fecha oficial y se revisan en la reunión semanal.</dd>
+                </div>
+                <div>
+                  <dt>Acuerdos de comunicación</dt>
+                  <dd>Usar un grupo de mensajería, respetar horarios acordados y avisar a tiempo si una tarea se complica.</dd>
+                </div>
+                <div>
+                  <dt>Revisión de aportes</dt>
+                  <dd>Otra persona revisa la claridad, la coherencia y el cumplimiento de la consigna en cada aporte antes de integrarlo al trabajo.</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <div class="row">
+            <h3 id="comunidad">Comunidad de aprendizaje</h3>
+            <div>
+              <p>Un equipo también funciona como comunidad de aprendizaje: además de repartir tareas, sus integrantes se enseñan y se apoyan. Algunos ejemplos de la vida universitaria y del aprendizaje virtual:</p>
+              <ul class="plain">
+                <li>compartir apuntes y recursos en una carpeta común, con el nombre y la fecha del tema;</li>
+                <li>resolver dudas en un foro o chat; si nadie sabe, buscar juntos una explicación;</li>
+                <li>intercambiar conocimientos: quien entiende una herramienta explica a los demás con un ejemplo;</li>
+                <li>dar retroalimentación respetuosa, empezando por lo que funciona y luego por lo que se puede mejorar;</li>
+                <li>escuchar opiniones diferentes antes de decidir y aceptar que otra idea puede ser mejor;</li>
+                <li>participar en las reuniones y en las actividades acordadas, no solo cuando hay una tarea asignada;</li>
+                <li>apoyar a un compañero con dificultades sin hacer todo por él, para que también aprenda;</li>
+                <li>cumplir los compromisos y avisar a tiempo si no se puede terminar una tarea.</li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="row" style="border-bottom:0;padding-bottom:0">
+            <h3 id="herramientas">Herramientas digitales colaborativas</h3>
+            <div>
+              <p>Para aplicar el protocolo propongo tres herramientas. Cada una cubre una parte distinta del trabajo y juntas permiten organizar el conocimiento, las tareas y el producto final.</p>
+            </div>
+          </div>
+          <div class="metas">
+            <div class="meta">
+              <h4>Obsidian · Gestión del conocimiento</h4>
+              <p>Permite organizar apuntes, guardar recursos académicos, conectar conceptos y construir una base de conocimiento personal y compartida mediante una organización acordada. Su función es que cada integrante ordene y relacione lo que va aprendiendo y que el equipo conserve una misma estructura de notas. No la propongo para edición simultánea en tiempo real.</p>
+            </div>
+            <div class="meta">
+              <h4>Trello · Organización y seguimiento</h4>
+              <p>Permite repartir responsabilidades, asignar tareas, poner fechas y ver el estado de cada actividad en tres listas: Pendiente, En proceso y Completado. Su función es saber qué falta por hacer y quién es responsable.</p>
+            </div>
+            <div class="meta">
+              <h4>Genially · Creación del producto final</h4>
+              <p>Permite elaborar presentaciones e infografías interactivas, organizar la información de forma visual y presentar el protocolo con botones, enlaces y elementos que faciliten recorrerlo. Su función es convertir el trabajo organizado en un producto académico claro y navegable.</p>
+            </div>
+          </div>
+          <p class="lead" style="margin-top:1.25rem">Se complementan porque Obsidian guarda y relaciona lo que se aprende; Trello ordena quién hace qué y cuándo; y Genially presenta el resultado para el público. Son herramientas propuestas para aplicar el protocolo; no se usaron para elaborar esta entrega.</p>
+
+          <div class="row">
+            <h3 id="seguimiento-equipo">Seguimiento de metas y trabajo en equipo</h3>
+            <div>
+              <p>Las metas individuales y la autoevaluación ya están en las fases anteriores, así que aquí explico cómo se llevarían al trabajo en equipo. El seguimiento sigue la misma lógica de esas fases: planificar, ejecutar, revisar avances y evaluar para ajustar.</p>
+              <dl class="tec">
+                <div>
+                  <dt>Revisión semanal de actividades</dt>
+                  <dd>En una reunión corta revisamos las tareas completadas, las pendientes y lo que viene para la siguiente semana.</dd>
+                </div>
+                <div>
+                  <dt>Registro de tareas completadas y pendientes</dt>
+                  <dd>Trello guarda las tareas hechas y las que faltan, junto con la persona responsable y la fecha.</dd>
+                </div>
+                <div>
+                  <dt>Indicadores de avance</dt>
+                  <dd>Medimos el porcentaje de tareas terminadas, las entregas a tiempo y el avance de cada parte del proyecto.</dd>
+                </div>
+                <div>
+                  <dt>Identificación de dificultades</dt>
+                  <dd>Anotamos qué dificultó el trabajo: falta de tiempo, dudas, poca comunicación o tareas poco claras.</dd>
+                </div>
+                <div>
+                  <dt>Ajustes de fechas y responsabilidades</dt>
+                  <dd>Cambiamos fechas o responsabilidades cuando sea necesario y avisamos al grupo.</dd>
+                </div>
+                <div>
+                  <dt>Autoevaluación individual y grupal</dt>
+                  <dd>Cada integrante evalúa su aporte y el equipo conversa sobre qué funcionó y qué puede mejorar.</dd>
+                </div>
+              </dl>
+            </div>
+          </div>
+
+          <p class="cap" style="margin-top:2rem;max-width:46rem">Nota sobre la elaboración: comencé esta actividad de manera individual y ya había avanzado considerablemente; prácticamente tenía todo el trabajo realizado. En ese momento me informaron que posiblemente debía desarrollarse en grupo. Como ya había hecho la mayor parte, decidí continuar y terminarla individualmente. Por eso, aunque el protocolo presenta una propuesta de organización colaborativa para un equipo de estudiantes, la elaboración de esta entrega fue individual.</p>
         </div>
       </section>
 
@@ -1083,6 +1248,7 @@
           <div class="lead">
             <p>Reconocer mis fortalezas y dificultades me sirvió para fijar objetivos y escoger estrategias que mejoren mi aprendizaje. Planificar el tiempo y usar técnicas de lectura y escritura me ayuda a estudiar con más orden.</p>
             <p>Evaluar mi propio proceso me permite ver qué dificultades siguen ahí y hacer ajustes para seguir mejorando. Estas estrategias son importantes para fortalecer mi aprendizaje autónomo durante la formación universitaria.</p>
+            <p>El protocolo colaborativo que presento se apoya en esas mismas estrategias: un equipo también necesita metas claras, planificación, seguimiento y autoevaluación. La IA puede acompañar el trabajo, siempre que revise sus respuestas con criterio y no deje de lado mi propio esfuerzo.</p>
           </div>
         </div>
       </section>
